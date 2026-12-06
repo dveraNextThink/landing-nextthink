@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoría técnica de un software a medida en producción: qué debe incluir</title>
+  <meta name="description" content="Qué revisar en un software a medida que ya está en marcha, qué debe entregar la auditoría y cómo decidir si estabilizar, modernizar o no reconstruir.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://nextthink.es/recursos/auditoria-software-en-produccion/">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="NextThink">
+  <meta property="og:title" content="Auditoría técnica de un software a medida en producción: qué debe incluir">
+  <meta property="og:description" content="Qué revisar en un software a medida que ya está en marcha, qué debe entregar la auditoría y cómo decidir si estabilizar, modernizar o no reconstruir.">
+  <meta property="og:url" content="https://nextthink.es/recursos/auditoria-software-en-produccion/">
+  <meta property="og:image" content="https://nextthink.es/assets/social/og-nextthink.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NextThink: software e IA a medida para operaciones B2B">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auditoría técnica de un software a medida en producción: qué debe incluir">
+  <meta name="twitter:description" content="Qué revisar en un software a medida que ya está en marcha, qué debe entregar la auditoría y cómo decidir si estabilizar, modernizar o no reconstruir.">
+  <meta name="twitter:image" content="https://nextthink.es/assets/social/og-nextthink.jpg">
+  <meta name="twitter:image:alt" content="NextThink: software e IA a medida para operaciones B2B">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20260716-brand-v3">
+  <script defer src="/assets/js/site.js?v=20260716-motion-v2"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nextthink.es/#organization",
+      "name": "NextThink",
+      "legalName": "NEXTTHINK GLOBAL SL",
+      "taxID": "B24782468",
+      "url": "https://nextthink.es/",
+      "email": "info@nextthink.es",
+      "telephone": "+34684011183",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "C/ Centuria Romana, 8",
+        "postalCode": "30600",
+        "addressLocality": "Archena",
+        "addressRegion": "Murcia",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/nextthink-sl/"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "España"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nextthink.es/recursos/auditoria-software-en-produccion/#webpage",
+      "url": "https://nextthink.es/recursos/auditoria-software-en-produccion/",
+      "name": "Auditoría técnica de un software a medida en producción: qué debe incluir",
+      "description": "Qué revisar en un software a medida que ya está en marcha, qué debe entregar la auditoría y cómo decidir si estabilizar, modernizar o no reconstruir.",
+      "inLanguage": "es",
+      "about": {
+        "@id": "https://nextthink.es/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nextthink.es/recursos/auditoria-software-en-produccion/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://nextthink.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Auditoría técnica de un software a medida en producción",
+          "item": "https://nextthink.es/recursos/auditoria-software-en-produccion/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nextthink.es/recursos/auditoria-software-en-produccion/#article",
+      "headline": "Auditoría técnica de un software a medida en producción: qué debe incluir",
+      "description": "Qué revisar en un software a medida que ya está en marcha, qué debe entregar la auditoría y cómo decidir si estabilizar, modernizar o no reconstruir.",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "es",
+      "author": {
+        "@type": "Organization",
+        "name": "NextThink",
+        "@id": "https://nextthink.es/#organization"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NextThink",
+        "@id": "https://nextthink.es/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://nextthink.es/recursos/auditoria-software-en-produccion/#webpage"
+      }
+    }
+  ]
+}
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué debe incluir la auditoría de un software a medida que ya está en producción?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Debe dejar una decisión defendible sobre un sistema que ya opera, no solo un informe de código. Como mínimo: un mapa de cómo funciona hoy el proceso (actores, datos, integraciones y excepciones), los accesos y la capacidad de operar, los riesgos priorizados, opciones de solución —incluida la de no reconstruir— y un roadmap reutilizable. El entregable tiene que servir para ejecutar, también si lo hace el equipo interno u otro proveedor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es lo mismo que un diagnóstico técnico previo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Un diagnóstico previo, antes de encargar un software a medida, revisa el proceso, los datos y los sistemas para decidir si conviene construir. Una auditoría de un sistema en producción parte de un software que ya está en marcha: por ejemplo, heredado o a punto de cambiar de proveedor. Pueden compartir método y entregables; cambian la pregunta y el objeto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es lo mismo que una auditoría de código o un pentest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Una auditoría de código mira calidad, arquitectura o deuda técnica del repositorio, y no basta si no se ha visto cómo opera el proceso. Un pentest o una certificación son trabajos distintos y más especializados. Una auditoría técnica puede señalar esa necesidad; no los sustituye."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede la auditoría concluir que no hay que reconstruir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y debería poder hacerlo. A veces conviene estabilizar, documentar, corregir lo urgente o modernizar por partes. Si la única salida prevista es rehacer el sistema, el trabajo no ha comparado alternativas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El entregable sirve si lo ejecuta otro equipo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tiene que servir. Una auditoría que solo es útil si contratas después al mismo proveedor no te deja una decisión: te deja una dependencia. En NextThink el entregable vale aunque el trabajo posterior lo haga el equipo interno u otro proveedor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se puede auditar un software a medida heredado de otro proveedor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. De hecho, es una de las situaciones en las que más falta hace: cuando hay que decidir sin quien lo construyó, o antes de cambiar de equipo. El trabajo empieza por entender cómo opera hoy el sistema, quién controla los accesos y si la empresa puede continuar sin esa dependencia. En NextThink el diagnóstico dura dos semanas, tiene precio fijo y no obliga a continuar."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="brand-link" href="/" aria-label="NextThink, inicio">
+        <span class="brand-lockup" aria-hidden="true">
+          <img class="brand-symbol" src="/brand/symbol-only.png" alt="" width="140" height="140">
+          <img class="brand-wordmark" src="/brand/wordmark-only.png?v=20260716-clean-wordmark" alt="" width="300" height="69">
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="/servicios/">Servicios</a>
+        <a href="/casos-de-exito/">Casos</a>
+        <a href="/nosotros/">Nosotros</a>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+      <a class="nav-cta" href="/contacto/">Cuéntanos tu problema <span aria-hidden="true">→</span></a>
+      <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+        <span class="mobile-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <nav class="mobile-panel" id="mobile-menu" aria-label="Navegación móvil">
+      <a href="/servicios/">Servicios</a>
+      <a href="/casos-de-exito/">Casos de éxito</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/contacto/">Contacto</a>
+      <a class="button" href="/contacto/">Cuéntanos tu problema</a>
+    </nav>
+  </header>
+  <main id="contenido">
+    <article>
+      <header class="page-hero">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Migas de pan"><ol><li><a href="/">Inicio</a></li><li>Recursos</li><li>Auditoría técnica de un software a medida en producción</li></ol></nav>
+          <p class="eyebrow">Recursos · <time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+          <h1>Auditoría técnica de un software a medida en producción: <span class="display-serif">qué debe incluir</span></h1>
+          <div class="prose" style="margin-top:30px">
+          <p>Una auditoría útil de un software a medida que ya está en producción debe dejar una decisión defendible sobre un sistema que ya opera, no solo un informe de código. Como mínimo: un mapa de cómo funciona hoy el proceso (actores, datos, integraciones y excepciones), los accesos y la capacidad de operar, los riesgos priorizados, opciones de solución —incluida la de no reconstruir— y un roadmap reutilizable. El entregable tiene que servir para ejecutar, también si lo hace el equipo interno u otro proveedor.</p>
+          <p>Si el software ya está en marcha, el siguiente presupuesto también puede ser una apuesta. De qué depende una cifra y cómo acotarla lo explicamos en <a href="https://nextthink.es/recursos/cuanto-cuesta-software-a-medida/">cuánto cuesta un software a medida</a>. Si aún no tienes ese sistema y la duda es si encargar uno, la página que te sirve es la del <a href="https://nextthink.es/recursos/diagnostico-tecnico-software/">diagnóstico técnico previo</a>. Aquí nos centramos en qué debe incluir la auditoría de un software que ya opera.</p>
+          <p>En NextThink ese trabajo forma parte del <a href="https://nextthink.es/servicios/auditoria-tecnica/">diagnóstico y la auditoría técnica</a>: dos semanas, a precio fijo y sin obligación de continuar. También puede concluir que no hay que reconstruir.</p>
+          </div>
+        </div>
+      </header>
+      <section class="section">
+        <div class="wrap split">
+          <div class="split-aside">
+            <p class="eyebrow">Presupuesto</p>
+            <h2>Si el software ya está en marcha, el siguiente presupuesto también es una apuesta</h2>
+          </div>
+          <div class="prose">
+            <p>Quien hereda un desarrollo, cambia de proveedor o recibe una propuesta para rehacer lo que ya hay suele querer una cifra y una fecha. Es comprensible. El problema es el mismo que al presupuestar un sistema que todavía no existe: sin una foto real, esa cifra describe un supuesto. Aparece una integración no documentada, las copias no se han restaurado o solo una persona sabe desplegar, y la propuesta deja de valer.</p>
+            <p>Una auditoría útil no es una reunión para cerrar un rediseño. Es el trabajo que permite decidir con criterio: estabilizar, corregir lo urgente, modernizar por partes, cambiar un proceso o no reconstruir. Si no deja alternativas comparables y un plan que se pueda ejecutar —también fuera de quien lo escribe—, todavía no es una auditoría: es una propuesta comercial con otro nombre.</p>
+            <p>Esta página no sustituye al <a href="https://nextthink.es/servicios/auditoria-tecnica/">servicio de diagnóstico y auditoría técnica</a>. Explica qué exigir cuando el software ya está en producción, y cuándo ese trabajo ya te sirve aunque lo ejecute otro equipo.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap split">
+          <div class="split-aside">
+            <p class="eyebrow">Distinción</p>
+            <h2>Auditoría de un sistema en producción y diagnóstico previo: no son lo mismo</h2>
+          </div>
+          <div class="prose">
+            <p>«Auditoría técnica» y «diagnóstico técnico» se usan a menudo como si fueran lo mismo. En NextThink comparten método y entregables, pero no responden a la misma pregunta.</p>
+            <p>Un <a href="https://nextthink.es/recursos/diagnostico-tecnico-software/">diagnóstico previo</a>, antes de encargar un desarrollo nuevo, mira el flujo operativo, los datos y los sistemas para decidir si conviene construir, qué habría que construir, o si una alternativa resuelve mejor el problema. Parte de un encargo que todavía no está hecho.</p>
+            <p>Una <strong>auditoría de un software a medida en producción</strong> parte de un sistema que ya opera: lo heredaste, el proveedor ya no está, te cuesta mantenerlo o te han pasado un presupuesto de cambio que no sabes evaluar. Su pregunta no es «¿hacemos un software nuevo?», sino qué hay de verdad, qué riesgo aceptas si lo dejas como está y qué conviene hacer después —incluida no reconstruir.</p>
+            <p>Una <strong>auditoría de código</strong> es más estrecha. Revisa calidad, arquitectura, seguridad o deuda técnica del repositorio. Puede ser una parte necesaria del trabajo, y no basta si no se ha visto cómo opera el proceso, quién controla los accesos o qué ocurre cuando una integración se queda a medias. Tampoco es un pentest ni una certificación: si lo que necesitas es una prueba de intrusión o un dictamen formal de cumplimiento, esta revisión no los sustituye.</p>
+            <p>Los dos diagnósticos —el previo y el de un sistema en marcha— pueden ser serios. El error es contratar uno pensando que estás comprando el otro: una revisión de repositorio cuando la duda es cómo se trabaja cada día, o un diagnóstico para construir de cero cuando lo que tienes delante ya está en producción.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap split">
+          <div class="split-aside">
+            <p class="eyebrow">Cuándo</p>
+            <h2>Cuándo tiene sentido auditar un software a medida que ya opera</h2>
+          </div>
+          <div class="prose">
+            <p>No hace falta esperar a una crisis. Sí conviene priorizar esta revisión cuando la decisión que tienes delante depende de lo que hay, no de un diseño en blanco.</p>
+            <p>Tiene sentido, por ejemplo, si el proveedor que lo construyó ya no está o vas a cambiar de equipo; si nadie en la empresa puede explicar cómo se despliega, se recupera o se corrige un error; si hay fallos repetidos, o una sola persona que «sabe cómo funciona»; si te han pasado un presupuesto de reescritura o de evolución y no sabes qué asume; o si quieres incorporar una integración o una automatización y no está claro si el sistema lo aguanta.</p>
+            <p>No es el formato adecuado si lo que buscas es solo un pentest, una certificación o un dictamen jurídico. Una auditoría técnica puede señalar una superficie de riesgo y recomendar esa revisión especializada; no la reemplaza. Tampoco sustituye al <a href="https://nextthink.es/recursos/diagnostico-tecnico-software/">diagnóstico previo</a> cuando todavía no hay sistema y la decisión es si encargar uno.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap split">
+          <div class="split-aside">
+            <p class="eyebrow">Entregables</p>
+            <h2>Qué debe incluir una auditoría útil</h2>
+          </div>
+          <div class="prose">
+            <p>No hace falta un documento interminable. Sí hace falta que, al terminar, quien decide pueda explicar qué sistema hay, qué riesgos se aceptan y cuál es el siguiente paso. Estos entregables son el mínimo que merece la pena pedir.</p>
+            <h3>Mapa del sistema tal como opera hoy</h3>
+            <p>El mapa describe cómo se trabaja de verdad, no cómo debería funcionar un sistema ideal ni cómo aparece en un listado de pantallas. Qué entra y qué sale, quién participa, dónde se toman las decisiones, qué excepciones se resuelven a mano y qué integraciones sostienen el flujo. Si dos personas de la empresa no lo reconocerían como su operación, todavía no está listo.</p>
+            <p>Un catálogo de tecnologías o un inventario de módulos no es un mapa. Sin contrastar el repositorio con lo que ocurre en producción —incluidas las tareas que viven en una hoja o en un correo—, cualquier recomendación es una opinión.</p>
+            <h3>Accesos, propiedad y capacidad de operar</h3>
+            <p>La continuidad depende de que la empresa controle lo que necesita para seguir operando si cambia el equipo. A nombre de quién están el repositorio, el dominio, la cuenta de la nube y los servicios de los que depende el sistema. Quién tiene acceso hoy, incluidas personas que ya no están en la empresa. Si hay copias de seguridad y si se ha probado una restauración. Si alguien de fuera podría desplegar con lo que hay documentado, o si el despliegue es un ritual que solo conoce una persona.</p>
+            <p>No se trata de publicar secretos en un informe, ni de convertir esta página en una guía de traspaso o de propiedad del código. Basta con dejar escrito si la empresa puede operar, recuperar y cambiar de equipo sin quedar atrapada. Si eso no se puede afirmar, es un hallazgo, no un detalle menor.</p>
+            <h3>Riesgos priorizados</h3>
+            <p>No basta con una lista de «cosas a tener en cuenta». Los riesgos tienen que estar ordenados por su impacto: una integración frágil, datos que no cuadran, una superficie de seguridad que no se ha revisado, un punto único de fallo, una operación que nadie puede recuperar. Cada hallazgo debe distinguir lo observado de lo que aún es una hipótesis, y decir qué ocurriría si se deja como está.</p>
+            <p>Un ejemplo, sin identificar al cliente y sin cifrar el encargo, es lo que hay que aclarar cuando un sistema propio ya crea contenedores, facturas o expediciones en Sage X3. No es comprobar que «hay una API». Hay que ver qué documento se crea en cada paso, qué datos exige el ERP, quién valida el resultado y qué ocurre si una expedición se queda a medias o una factura no se genera. Si eso no está escrito, o solo lo sabe quien montó la conexión, el riesgo no está en el modelo de Sage: está en operar a ciegas. En NextThink automatizamos cualquier proceso en Sage —y en sistemas equivalentes—, pero esa capacidad no sustituye a dejar visibles esas reglas. La auditoría sirve, entre otras cosas, para ver si la integración es operable y qué quedaría fuera de un cambio.</p>
+            <h3>Opciones de solución, incluida no reconstruir</h3>
+            <p>Una auditoría que solo concluye «hay que rehacerlo» no ha comparado nada. Tiene que poner sobre la mesa alternativas reales: estabilizar y documentar, corregir lo urgente, modernizar por partes, cambiar un proceso, conservar lo que ya funciona y tocar solo la pieza que no encaja, o no reconstruir. Evolucionar o construir una pieza de <a href="https://nextthink.es/servicios/software-a-medida/">software a medida</a> es una opción, no el punto de partida.</p>
+            <p>Sin asumir que una tecnología, una reescritura o un proveedor nuevo son obligatorios. Si la recomendación honesta es no reconstruir, esa es la recomendación. La decisión de modernizar o reescribir por completo, cuando llegue, se apoya en esta foto; no se improvisa en una reunión.</p>
+            <h3>Roadmap reutilizable</h3>
+            <p>El plan no es un calendario decorativo ni un informe que pide otro informe. Es la secuencia de trabajo, las dependencias y los criterios para validar cada etapa: qué se considera resuelto, quién lo confirma y qué pasa si no se cumple. Tiene que servir para decidir y, si se decide actuar, para ejecutar —también si lo hace el equipo interno u otro proveedor.</p>
+            <p>Si el roadmap solo es útil dentro de las herramientas, las cuentas o los documentos que se queda quien audita, no te deja una decisión: te deja una dependencia.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap split">
+          <div class="split-aside">
+            <p class="eyebrow">Señales</p>
+            <h2>Cómo saber si la auditoría te sirve de verdad</h2>
+          </div>
+          <div class="prose">
+            <p>Hay señales bastante claras de que lo que te están ofreciendo todavía no es una auditoría, aunque se llame así:</p>
+            <ul>
+              <li>Se recomienda reescribir el sistema tras una sola reunión, sin acceso a evidencias ni a cómo opera el proceso.</li>
+              <li>El entregable solo enumera tecnologías, o parece un informe para archivar, no para decidir.</li>
+              <li>No se ha distinguido lo observado de las hipótesis, o no se han priorizado los riesgos por impacto.</li>
+              <li>El informe no se puede llevar a otro equipo: depende de herramientas, cuentas o documentos que se quedan en el proveedor.</li>
+              <li>Se presenta como un pentest, como una certificación o como la garantía de que el sistema es seguro.</li>
+              <li>Se da por hecho que hay que reconstruir. No aparecen alternativas, o aparecen solo para descartarlas en una frase.</li>
+            </ul>
+            <p>Existen formatos muy distintos —revisiones rápidas, auditorías largas de un repositorio, due diligence para una compraventa— y cada uno puede ser legítimo para su propósito. Lo que no se puede hacer es tomar el precio o el plazo de uno de esos formatos como si fueran el estándar de una auditoría de un sistema en producción. Si el trabajo no deja una decisión defendible y un plan reutilizable, da igual cómo se llame.</p>
+            <p>Estas exigencias sirven para cualquiera, también para nosotros.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap split">
+          <div class="split-aside">
+            <p class="eyebrow">Formato</p>
+            <h2>Cómo se usa después y el diagnóstico de NextThink</h2>
+          </div>
+          <div class="prose">
+            <p>En NextThink el formato inicial del <a href="https://nextthink.es/servicios/auditoria-tecnica/">diagnóstico y la auditoría técnica</a> son dos semanas, a precio fijo y sin obligación de continuar. El alcance concreto se confirma antes de empezar, según los procesos, los sistemas y las personas implicadas. Cuando el software ya existe, la revisión se centra en la arquitectura, las integraciones, la operación, la deuda técnica o la viabilidad de un cambio; no en vender un desarrollo nuevo.</p>
+            <p>Al terminar, el equipo tiene el mapa del sistema, los riesgos priorizados, las opciones de solución y un roadmap. Puede concluir que conviene estabilizar, corregir lo urgente o no reconstruir. El entregable sirve para decidir y ejecutar, también si lo hace el equipo interno u otro proveedor.</p>
+            <p>No prometemos una reescritura. Prometemos una decisión defendible. La cifra de un <a href="https://nextthink.es/recursos/cuanto-cuesta-software-a-medida/">software a medida</a>, si llega a hacer falta, se acota después de ese trabajo, no antes.</p>
+            <p>La primera conversación dura treinta minutos y no exige un documento formal. Si la auditoría encaja, <a href="https://nextthink.es/contacto/">cuéntanos el cuello de botella</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="faq-title">
+        <div class="wrap split">
+          <div class="split-aside"><p class="eyebrow">Decisiones</p><h2 id="faq-title">Preguntas frecuentes</h2></div>
+          <div>
+            <div class="faq-list">
+            <details class="faq-item"><summary>¿Qué debe incluir la auditoría de un software a medida que ya está en producción?</summary><div class="faq-answer"><p>Debe dejar una decisión defendible sobre un sistema que ya opera, no solo un informe de código. Como mínimo: un mapa de cómo funciona hoy el proceso (actores, datos, integraciones y excepciones), los accesos y la capacidad de operar, los riesgos priorizados, opciones de solución —incluida la de no reconstruir— y un roadmap reutilizable. El entregable tiene que servir para ejecutar, también si lo hace el equipo interno u otro proveedor.</p></div></details>
+            <details class="faq-item"><summary>¿Es lo mismo que un diagnóstico técnico previo?</summary><div class="faq-answer"><p>No. Un <a href="https://nextthink.es/recursos/diagnostico-tecnico-software/">diagnóstico previo</a>, antes de encargar un software a medida, revisa el proceso, los datos y los sistemas para decidir si conviene construir. Una auditoría de un sistema en producción parte de un software que ya está en marcha: por ejemplo, heredado o a punto de cambiar de proveedor. Pueden compartir método y entregables; cambian la pregunta y el objeto.</p></div></details>
+            <details class="faq-item"><summary>¿Es lo mismo que una auditoría de código o un pentest?</summary><div class="faq-answer"><p>No. Una auditoría de código mira calidad, arquitectura o deuda técnica del repositorio, y no basta si no se ha visto cómo opera el proceso. Un pentest o una certificación son trabajos distintos y más especializados. Una auditoría técnica puede señalar esa necesidad; no los sustituye.</p></div></details>
+            <details class="faq-item"><summary>¿Puede la auditoría concluir que no hay que reconstruir?</summary><div class="faq-answer"><p>Sí, y debería poder hacerlo. A veces conviene estabilizar, documentar, corregir lo urgente o modernizar por partes. Si la única salida prevista es rehacer el sistema, el trabajo no ha comparado alternativas.</p></div></details>
+            <details class="faq-item"><summary>¿El entregable sirve si lo ejecuta otro equipo?</summary><div class="faq-answer"><p>Tiene que servir. Una auditoría que solo es útil si contratas después al mismo proveedor no te deja una decisión: te deja una dependencia. En NextThink el entregable vale aunque el trabajo posterior lo haga el equipo interno u otro proveedor.</p></div></details>
+            <details class="faq-item"><summary>¿Se puede auditar un software a medida heredado de otro proveedor?</summary><div class="faq-answer"><p>Sí. De hecho, es una de las situaciones en las que más falta hace: cuando hay que decidir sin quien lo construyó, o antes de cambiar de equipo. El trabajo empieza por entender cómo opera hoy el sistema, quién controla los accesos y si la empresa puede continuar sin esa dependencia. En NextThink el <a href="https://nextthink.es/servicios/auditoria-tecnica/">diagnóstico</a> dura dos semanas, tiene precio fijo y no obliga a continuar.</p></div></details>
+            </div>
+            <div class="prose" style="margin-top:28px">
+              <p>Si tu software a medida ya está en marcha y necesitas una foto real antes de firmar un cambio, <a href="https://nextthink.es/servicios/auditoria-tecnica/">empecemos por el diagnóstico</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title"><span class="display-serif">Cuéntanos</span> el cuello de botella.</h2>
+        <p>En una primera conversación de 30 minutos entendemos el problema y te decimos con claridad si podemos ayudar.</p>
+        <div class="cta-actions">
+          <a class="button" href="/contacto/">Preparar la conversación <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="mailto:info@nextthink.es">info@nextthink.es</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup" role="img" aria-label="NextThink">
+            <img class="brand-symbol" src="/brand/symbol-only.png" alt="" width="140" height="140" loading="lazy" decoding="async">
+            <img class="brand-wordmark" src="/brand/wordmark-only.png?v=20260716-clean-wordmark" alt="" width="300" height="69" loading="lazy" decoding="async">
+          </div>
+          <p>Software e inteligencia artificial a medida para convertir problemas operativos B2B en sistemas que funcionan.</p>
+        </div>
+        <nav class="footer-col" aria-label="Servicios del pie">
+          <h2>Servicios</h2>
+          <ul><li><a href="/servicios/software-a-medida/">Software a medida</a></li><li><a href="/servicios/inteligencia-artificial/">IA aplicada</a></li><li><a href="/servicios/auditoria-tecnica/">Auditoría técnica</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="Empresa del pie">
+          <h2>Empresa</h2>
+          <ul><li><a href="/nosotros/">Nosotros</a></li><li><a href="/casos-de-exito/">Casos de éxito</a></li><li><a href="/recursos/cuanto-cuesta-software-a-medida/">Recursos</a></li><li><a href="/contacto/">Contacto</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="Contacto del pie">
+          <h2>Contacto</h2>
+          <ul><li><a href="mailto:info@nextthink.es">info@nextthink.es</a></li><li><a href="https://wa.me/34684011183" rel="noopener">WhatsApp</a></li><li><a href="https://www.linkedin.com/company/nextthink-sl/" rel="noopener">LinkedIn</a></li></ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> NEXTTHINK GLOBAL SL</span>
+        <nav class="footer-legal" aria-label="Información legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
